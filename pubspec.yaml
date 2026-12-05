@@ -78,11 +78,11 @@ flutter:
   fonts:
     - family: Inter
       fonts:
-        - asset: fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Regular.otf
           weight: 400
-        - asset: fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/Inter-SemiBold.otf
           weight: 500
-        - asset: fonts/Inter-Bold.ttf
+        - asset: assets/fonts/Inter-Bold.otf
           weight: 700
         
   #   - family: Trajan Pro
