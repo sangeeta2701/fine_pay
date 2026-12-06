@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:fine_pay/constsnts/constants.dart';
+import 'package:fine_pay/constsnts/sizedBox.dart';
+import 'package:fine_pay/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
-    _fadeAnimation = Tween<double>(begin: 005, end: 1.0).animate(
+    _fadeAnimation = Tween<double>(begin: 0.05, end: 1.0).animate(
       CurvedAnimation(
         parent: _animationController,
         curve: Interval(0.0, 0.4, curve: Curves.easeIn),
@@ -43,6 +47,16 @@ class _SplashScreenState extends State<SplashScreen>
           ),
         );
     _animationController.forward();
+    Timer(Duration(seconds: 2), (){
+      if(mounted){
+        Navigator.push(context, PageRouteBuilder(pageBuilder: (context,animation,secomdAnimation){
+          return OnboardingScreen();
+        },
+        transitionsBuilder: (context, animation, secondaryAnimation, child) => FadeTransition(opacity: animation,child: child,),
+        transitionDuration: Duration(milliseconds: 800)
+        ));
+      }
+    });
     super.initState();
   }
 
@@ -112,7 +126,7 @@ class _SplashScreenState extends State<SplashScreen>
                     );
                   },
                 ),
-                SizedBox(height: 24),
+                height24,
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
@@ -129,7 +143,7 @@ class _SplashScreenState extends State<SplashScreen>
                             color: AppColors.textPrimary,
                           ),
                         ),
-                        SizedBox(height: 8),
+                       height8,
                         Text("Your smart financial partner",
                         style: TextStyle(
                             fontFamily: 'Inter',
