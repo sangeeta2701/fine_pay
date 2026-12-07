@@ -179,6 +179,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 ),
                               ),
+                              Spacer(),
+
                             ],
                           ),
                         );
@@ -221,10 +223,90 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
           ),
+          Positioned(
+            top: 20,
+            left: 40,
+            child: Container(
+              width: maxHeight * 0.4,
+              height: maxHeight * 0.4,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.primaryBrown.withValues(alpha: 0.08),
+                    AppColors.primaryBrown.withValues(alpha: 0.0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Container(
+            height: maxHeight * 0.9,
+            width: maxHeight * 0.47,
+            decoration: BoxDecoration(
+              color: AppColors.backgroundColor,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: Color(0xff1a1a1a).withValues(alpha: 0.58),
+                width: 5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.12),
+                  blurRadius: 24,
+                  offset: Offset(0, 12)
+                )
+              ]
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(19),
+              child: Image.asset(imagePath, fit: BoxFit.cover,),
+            ),
+          ),
+          if(index==0)...[
+            
+            Positioned(
+              bottom: maxHeight*0.12,
+              right: maxHeight*0.05,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Color(0xffe7f4e5),
+                      shape: BoxShape.circle
+                    ),
+                    child: Image.asset('assets/icons/wallet.png',width: 20,height: 20,),
+                  ),
+                  width8,
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('Total Balance',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontFamily: 'Inter',
+                        color: AppColors.textSecondary
+                      ),),
+                      Text('\$12,480.00',style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary
+                      ),)
+                    ],
+                  )
+                ],
+              ))
+          ]
         ],
       ),
     );
   }
+
+  
 }
 
 class OnboardingPageData {
