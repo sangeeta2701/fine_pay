@@ -1,5 +1,6 @@
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
+import 'package:fine_pay/screens/create_account_screen.dart';
 import 'package:fine_pay/widgets/animated_illustration.dart';
 import 'package:fine_pay/widgets/indicator_dot.dart';
 import 'package:flutter/material.dart';
@@ -38,13 +39,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-  void _next(){
-    if(isLastPage){
-
-    }else{
-      _controller.nextPage(duration: Duration(milliseconds: 400), curve: Curves.easeInOutCubic);
+  void _next() {
+    if (isLastPage) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => CreateAccountScreen()),
+      );
+    } else {
+      _controller.nextPage(
+        duration: Duration(milliseconds: 400),
+        curve: Curves.easeInOutCubic,
+      );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -219,18 +227,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           elevation: 0,
                           shadowColor: Colors.transparent,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadiusGeometry.circular(AppRadius.button)
-                          )
+                            borderRadius: BorderRadiusGeometry.circular(
+                              AppRadius.button,
+                            ),
+                          ),
                         ),
                         onPressed: _next,
                         child: AnimatedSwitcher(
                           duration: Duration(milliseconds: 200),
-                          child: Text(isLastPage? 'Get Started': 'Continue',key: ValueKey(isLastPage),style: TextStyle(
-                            fontFamily: "Inter",
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.2
-                          ),),
+                          child: Text(
+                            isLastPage ? 'Get Started' : 'Continue',
+                            key: ValueKey(isLastPage),
+                            style: TextStyle(
+                              fontFamily: "Inter",
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
                         ),
                       ),
                     ),
