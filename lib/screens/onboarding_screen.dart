@@ -1,6 +1,7 @@
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
 import 'package:fine_pay/widgets/animated_illustration.dart';
+import 'package:fine_pay/widgets/indicator_dot.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -16,7 +17,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool get isLastPage => _currentIndex == _pages.length - 1;
   final List<OnboardingPageData> _pages = [
     OnboardingPageData(
-      highlightText: "Take Control",
+      highlightText: "Take Control ",
       normalText: 'of your money\nlike never before!',
       subTitle:
           "Track expenses, make payments and manage your money securely in one place.",
@@ -24,18 +25,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
     OnboardingPageData(
       highlightText: "Spend Smarter",
-      normalText: 'every day with smarter tools in one app!',
+      normalText: ' every day with smarter tools in one app!',
       subTitle:
           "Monitar spending, pay securely and stay in control of your money in one place.",
       image: 'assets/images/board_bg.png',
     ),
     OnboardingPageData(
       highlightText: "Pay for everything",
-      normalText: 'easily and\nconveniently!',
+      normalText: ' easily and\nconveniently!',
       subTitle: "Handle all your payments easily, anytime from one secure app.",
       image: 'assets/images/board_bg.png',
     ),
   ];
+
+  void _next(){
+    if(isLastPage){
+
+    }else{
+      _controller.nextPage(duration: Duration(milliseconds: 400), curve: Curves.easeInOutCubic);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -180,13 +189,52 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ),
                               ),
                               Spacer(),
-
                             ],
                           ),
                         );
                       },
                     );
                   },
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(
+                        _pages.length,
+                        (i) => IndicatorDot(isActive: i == _currentIndex),
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.xl),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 56,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primaryBrown,
+                          foregroundColor: AppColors.backgroundColor,
+                          elevation: 0,
+                          shadowColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(AppRadius.button)
+                          )
+                        ),
+                        onPressed: _next,
+                        child: AnimatedSwitcher(
+                          duration: Duration(milliseconds: 200),
+                          child: Text(isLastPage? 'Get Started': 'Continue',key: ValueKey(isLastPage),style: TextStyle(
+                            fontFamily: "Inter",
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.2
+                          ),),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -254,59 +302,161 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.12),
                   blurRadius: 24,
-                  offset: Offset(0, 12)
-                )
-              ]
+                  offset: Offset(0, 12),
+                ),
+              ],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(19),
-              child: Image.asset(imagePath, fit: BoxFit.cover,),
+              child: Image.asset(imagePath, fit: BoxFit.cover),
             ),
           ),
-          if(index==0)...[
-            
+          if (index == 0) ...[
             Positioned(
-              bottom: maxHeight*0.12,
-              right: maxHeight*0.05,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: Color(0xffe7f4e5),
-                      shape: BoxShape.circle
+              bottom: maxHeight * 0.12,
+              right: maxHeight * 0.05,
+              child: _buildFloatingCard(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Color(0xffe7f4e5),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Image.asset(
+                        'assets/icons/wallet.png',
+                        width: 20,
+                        height: 20,
+                      ),
                     ),
-                    child: Image.asset('assets/icons/wallet.png',width: 20,height: 20,),
+                    width8,
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Total Balance',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontFamily: 'Inter',
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          '\$12,480.00',
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ] else if (index == 1) ...[
+            Positioned(
+              top: maxHeight * 0.15,
+              left: maxHeight * 0.05,
+              child: Container(
+                width: maxHeight * 0.36,
+                height: maxHeight * 0.22,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.18),
+                      blurRadius: 12,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'assets/icons/card_second.png',
+                    fit: BoxFit.cover,
                   ),
-                  width8,
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Total Balance',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontFamily: 'Inter',
-                        color: AppColors.textSecondary
-                      ),),
-                      Text('\$12,480.00',style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary
-                      ),)
-                    ],
-                  )
-                ],
-              ))
-          ]
+                ),
+              ),
+            ),
+          ] else if (index == 2) ...[
+            Positioned(
+              top: maxHeight * 0.2,
+              right: maxHeight * 0.02,
+              child: _buildFloatingCard(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: Color(0xffe7f4e5),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.indicatorActive,
+                        size: 20,
+                      ),
+                    ),
+                    width8,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Payment Sent',
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: AppColors.textSecondary,
+                            fontFamily: 'Inter',
+                          ),
+                        ),
+                        Text(
+                          'Successfully',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.indicatorActive,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 
-  
+  Widget _buildFloatingCard({required Widget child}) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundColor,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 16,
+            offset: Offset(0, 8),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
 }
 
 class OnboardingPageData {
