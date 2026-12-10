@@ -1,5 +1,9 @@
 import 'package:fine_pay/constsnts/constants.dart';
+import 'package:fine_pay/screens/login_screen.dart';
+import 'package:fine_pay/widgets/custom_theme_button.dart';
 import 'package:fine_pay/widgets/my_input_field.dart';
+import 'package:fine_pay/widgets/social_icons.dart';
+import 'package:fine_pay/widgets/text_field_label.dart';
 import 'package:flutter/material.dart';
 
 class CreateAccountScreen extends StatefulWidget {
@@ -44,13 +48,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 ),
               ),
               SizedBox(height: AppSpacing.xl),
-              _label('Full Name'),
+              TextFieldLabel(text: 'Full Name'),
+            
               MyinputField(hint: 'Full Name'),
               SizedBox(height: AppSpacing.md),
-              _label("Email or Phone"),
+              TextFieldLabel(text:"Email or Phone"),
               MyinputField(hint: 'Enter email or phone'),
               SizedBox(height: AppSpacing.md),
-              _label('Password'),
+              TextFieldLabel(text:'Password'),
               MyinputField(
                 hint: 'Enter Password',
                 isobsecureText: _obsecurePassword,
@@ -79,29 +84,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 ),
               ),
               SizedBox(height: AppSpacing.lg),
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryBrown,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.button),
-                    ),
-                  ),
-                  onPressed: () {},
-                  child: Text(
-                    'Create An Account',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.backgroundColor,
-                    ),
-                  ),
-                ),
-              ),
+              CustomThemeButton(buttonText: 'Create An Account', onPress: (){}),
               const SizedBox(height: AppSpacing.lg),
               Row(
                 children: [
@@ -124,34 +107,42 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _socialIcon('assets/icons/google.png'),
-                  _socialIcon('assets/icons/communication.png'),
-                  _socialIcon('assets/icons/telegram.png')
+                  SocialIcons(imagePath: 'assets/icons/google.png'),
+                  SocialIcons(imagePath: 'assets/icons/communication.png'),
+                  SocialIcons(imagePath: 'assets/icons/telegram.png'),
                 ],
               ),
               const SizedBox(height: AppSpacing.xl),
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => LoginScreen()),
+                    );
                   },
-                  child: RichText(text: TextSpan(
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 14,
-                      color: AppColors.textSecondary
-                    ),
-                    children: [
-                      TextSpan(text: 'Alredy have an account? '),
-                      TextSpan(text: 'Login', style: TextStyle(
+                  child: RichText(
+                    text: TextSpan(
+                      style: TextStyle(
                         fontFamily: 'Inter',
-                        color: AppColors.primaryBrown,
-                        fontWeight: FontWeight.w600
-                      ))
-                    ]
-                  )),
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                      ),
+                      children: [
+                        TextSpan(text: 'Alredy have an account? '),
+                        TextSpan(
+                          text: 'Login',
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            color: AppColors.primaryBrown,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -159,31 +150,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  Container _socialIcon(String imagePath) {
-    return Container(
-                  height: 52,
-                  width: 52,
-                  decoration: BoxDecoration(
-                    color: AppColors.backgroundColor,
-                    shape: BoxShape.circle,
-                    boxShadow: [AppShadow.soft]
-                  ),
-                  child: Center(child: Image.asset(imagePath, height: 22,),),
-                );
-  }
-
-  Padding _label(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 6),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: AppColors.textPrimary,
-        ),
-      ),
-    );
-  }
+  
 }
+
+
+
+

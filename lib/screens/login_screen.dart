@@ -1,6 +1,9 @@
 import 'package:fine_pay/constsnts/constants.dart';
+import 'package:fine_pay/screens/create_account_screen.dart';
+import 'package:fine_pay/screens/otp_verification_screen.dart';
 import 'package:fine_pay/widgets/custom_theme_button.dart';
 import 'package:fine_pay/widgets/my_input_field.dart';
+import 'package:fine_pay/widgets/social_icons.dart';
 import 'package:fine_pay/widgets/text_field_label.dart';
 import 'package:flutter/material.dart';
 
@@ -93,7 +96,67 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.lg,),
-              CustomThemeButton(buttonText: 'Login', onPress: (){})
+              CustomThemeButton(buttonText: 'Login', onPress: (){
+                MaterialPageRoute(builder: (context)=>OtpVerificationScreen());
+              }),
+               const SizedBox(height: AppSpacing.lg),
+               Row(
+                children: [
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      'or continue with',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  SocialIcons(imagePath: 'assets/icons/google.png'),
+                  SocialIcons(imagePath: 'assets/icons/communication.png'),
+                  SocialIcons(imagePath: 'assets/icons/telegram.png'),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              Center(
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => CreateAccountScreen()),
+                    );
+                  },
+                  child: RichText(
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                      ),
+                      children: [
+                        TextSpan(text: "Don't have an account? "),
+                        TextSpan(
+                          text: 'Create Account',
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            color: AppColors.primaryBrown,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               
             ],
           ),
