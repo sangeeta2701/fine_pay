@@ -21,6 +21,7 @@ class MyNavigationBar extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             NavItems(
               icon: Icons.home,

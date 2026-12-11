@@ -97,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: AppSpacing.lg,),
               CustomThemeButton(buttonText: 'Login', onPress: (){
-                MaterialPageRoute(builder: (context)=>OtpVerificationScreen());
+               Navigator.push(context,  MaterialPageRoute(builder: (context)=>OtpVerificationScreen()));
               }),
                const SizedBox(height: AppSpacing.lg),
                Row(

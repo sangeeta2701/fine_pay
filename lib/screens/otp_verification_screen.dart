@@ -34,6 +34,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
             ]
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 height: 72,
