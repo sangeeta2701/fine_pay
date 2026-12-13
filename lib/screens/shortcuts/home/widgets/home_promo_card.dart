@@ -45,7 +45,12 @@ class HomePromoCard extends StatelessWidget {
                   color: AppColors.textSecondary
                 ),)
               ],
-            )
+            ),
+            Text('40%',style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 32,
+                        fontWeight: FontWeight.w700,color: AppColors.primaryBrown
+                      ),),
           ],
         ),
       )
