@@ -32,6 +32,7 @@ class RecentTransactions extends StatelessWidget {
             color: AppColors.primaryBrown.withValues(alpha: 0.12),
             shape: BoxShape.circle
           ),
+          child: Icon(Icons.movie,color: AppColors.primaryBrown,),
         ),
         width12,
         Expanded(child: Column(

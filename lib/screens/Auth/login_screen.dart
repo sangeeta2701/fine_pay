@@ -1,6 +1,6 @@
 import 'package:fine_pay/constsnts/constants.dart';
-import 'package:fine_pay/screens/create_account_screen.dart';
-import 'package:fine_pay/screens/otp_verification_screen.dart';
+import 'package:fine_pay/screens/Auth/create_account_screen.dart';
+import 'package:fine_pay/screens/Auth/otp_verification_screen.dart';
 import 'package:fine_pay/widgets/custom_theme_button.dart';
 import 'package:fine_pay/widgets/my_input_field.dart';
 import 'package:fine_pay/widgets/social_icons.dart';

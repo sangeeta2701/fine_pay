@@ -1,6 +1,6 @@
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
-import 'package:fine_pay/screens/create_account_screen.dart';
+import 'package:fine_pay/screens/Auth/create_account_screen.dart';
 import 'package:fine_pay/widgets/animated_illustration.dart';
 import 'package:fine_pay/widgets/indicator_dot.dart';
 import 'package:flutter/material.dart';
