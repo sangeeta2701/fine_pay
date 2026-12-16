@@ -1,6 +1,6 @@
 import 'package:fine_pay/common/my_navigation_bar.dart';
 import 'package:fine_pay/constsnts/constants.dart';
-import 'package:fine_pay/screens/shortcuts/card/my_card_screen.dart';
+import 'package:fine_pay/screens/shortcuts/card/screens/my_card_screen.dart';
 import 'package:fine_pay/screens/shortcuts/home/home_screen.dart';
 import 'package:fine_pay/screens/shortcuts/stats/statistics_screen.dart';
 import 'package:fine_pay/screens/shortcuts/profile/profile_screen.dart';

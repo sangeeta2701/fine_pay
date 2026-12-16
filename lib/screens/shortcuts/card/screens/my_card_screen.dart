@@ -2,6 +2,7 @@ import 'package:fine_pay/common/common_appbar.dart';
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
 import 'package:fine_pay/screens/shortcuts/card/model/card_model.dart';
+import 'package:fine_pay/screens/shortcuts/card/screens/add_new_card_screen.dart';
 import 'package:fine_pay/screens/shortcuts/card/widgets/card_preview.dart';
 import 'package:fine_pay/screens/shortcuts/card/widgets/details_row.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,7 @@ class _MyCardScreenState extends State<MyCardScreen> {
               height20,
               GestureDetector(
                 onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>AddNewCardScreen()));
                   
                 },
                 child: Container(
