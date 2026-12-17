@@ -1,8 +1,8 @@
-import 'dart:convert';
-
 import 'package:fine_pay/common/common_appbar.dart';
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
+import 'package:fine_pay/screens/shortcuts/card/widgets/custom_input_field.dart';
+import 'package:fine_pay/common/custom_theme_button.dart';
 import 'package:flutter/material.dart';
 
 class AddNewCardScreen extends StatefulWidget {
@@ -38,9 +38,58 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
               height16,
               _label('Card Holder Nmae'),
               height4,
-              _input(controller: holderCtrl, hint: 'Card Holder Name',onChnaged: (_)=>setState(() {
+              CustomInputField(
+                controller: holderCtrl,
+                hint: 'Card Holder Name',
+                onChnaged: (_) => setState(() {}),
+              ),
+              height16,
+              _label('Card Number'),
+              height4,
+              CustomInputField(controller: numberCtrl, hint: 'Card Number',
+              keyboard: TextInputType.number,
+              onChnaged: (_)=>setState(() {
                 
-              }),),
+              })),
+              height16,
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _label('Expire'),
+                        height4,
+                        CustomInputField(controller: expiryCtrl, hint: 'mm/yy',
+                        keyboard: TextInputType.number,
+                        onChnaged: (_){
+                          setState(() {
+                            
+                          });
+                        })
+                      ],
+                    ),
+                  ),
+                  width16,
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _label('CVV'),
+                      height4,
+                      CustomInputField(controller: cvvCtrl, hint: 'CVV',
+                      keyboard: TextInputType.number,
+                      obsure: true,
+                      onChnaged: (_){
+                        setState(() {
+                          
+                        });
+                      })
+                    ],
+                  ))
+                ],
+              ),
+              height40,
+             CustomThemeButton(buttonText: 'Save New Crad', onPress: (){})
             ],
           ),
         ),
@@ -48,58 +97,33 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
     );
   }
 
-  Widget _input({
-    required TextEditingController controller,
-    required String hint,
-    TextInputType keyBoard = TextInputType.text,
-    bool obsure = false,
-    Function(String)? onChnaged,
-  }){
-    return Container(
-      height: 52,
-      padding: EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: AppColors.backgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [AppShadow.soft]
-      ),
-      child: TextField(
-        controller: controller,
-        keyboardType: keyBoard,
-        obscureText: obsure,
-        onChanged: onChnaged,
-        decoration: InputDecoration(
-          hintText: hint,
-          border: InputBorder.none
-        ),
-      ),
-    );
-  }
+ 
 
   Container _dropdown() {
     return Container(
-              height: 52,
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              decoration: BoxDecoration(
-                color: AppColors.backgroundColor,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [AppShadow.soft],
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: cardType,
-                  items: [
-                    DropdownMenuItem(value: 'Visa',  child: Text('Visa')),
-                     DropdownMenuItem(value: 'Master Card',  child: Text('Master Card'))
-                  ],
-                  onChanged: (value){
-                    setState(() {
-                      cardType = value!;
-                    });
-                  },
-                ),
-              ),
-            );
+      height: 52,
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 15),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundColor,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [AppShadow.soft],
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: cardType,
+          items: [
+            DropdownMenuItem(value: 'Visa', child: Text('Visa')),
+            DropdownMenuItem(value: 'Master Card', child: Text('Master Card')),
+          ],
+          onChanged: (value) {
+            setState(() {
+              cardType = value!;
+            });
+          },
+        ),
+      ),
+    );
   }
 
   Text _label(String text) {
