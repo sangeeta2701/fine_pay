@@ -1,6 +1,6 @@
 import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/screens/Auth/login_screen.dart';
-import 'package:fine_pay/widgets/custom_theme_button.dart';
+import 'package:fine_pay/common/custom_theme_button.dart';
 import 'package:fine_pay/widgets/my_input_field.dart';
 import 'package:fine_pay/widgets/social_icons.dart';
 import 'package:fine_pay/widgets/text_field_label.dart';

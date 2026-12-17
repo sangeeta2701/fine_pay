@@ -2,7 +2,7 @@ import 'package:fine_pay/constsnts/constants.dart';
 import 'package:fine_pay/constsnts/sizedBox.dart';
 import 'package:fine_pay/screens/dashboard_screen.dart';
 import 'package:fine_pay/widgets/custom_otp_box.dart';
-import 'package:fine_pay/widgets/custom_theme_button.dart';
+import 'package:fine_pay/common/custom_theme_button.dart';
 import 'package:flutter/material.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
